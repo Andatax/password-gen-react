@@ -1,22 +1,39 @@
-import charDB from "../db/db.ts";
+import charDB from "../db/db";
 
-const options: {
+interface PasswordOptions {
 	lowercase: boolean;
 	uppercase: boolean;
 	numbers: boolean;
 	symbols: boolean;
-} = { lowercase: false, uppercase: false, numbers: false, symbols: false };
+}
 
-const passwordGenerator = (passwordLength: number) => {
+const passwordGenerator = (passwordLength: number, options: PasswordOptions): string => {
 	let password: string = "";
-	let randomIndex: number = 1;
+	let availableChars: string[] = [];
+	console.log("options", options);
 
-	const randomLowerCase: string = charDB.lowercase[Math.floor(Math.random() * randomIndex)];
-	const randomUpperCase: string = charDB.uppercase[Math.floor(Math.random() * randomIndex)];
-	const randomNumber: string = charDB.numbers[Math.floor(Math.random() * randomIndex)];
-	const randomSymbols: string = charDB.numbers[Math.floor(Math.random() * randomIndex)];
+	if (options.lowercase) {
+		availableChars = availableChars.concat(charDB.lowercase);
+	}
+	if (options.uppercase) {
+		availableChars = availableChars.concat(charDB.uppercase);
+	}
+	if (options.numbers) {
+		availableChars = availableChars.concat(charDB.numbers);
+	}
+	if (options.symbols) {
+		availableChars = availableChars.concat(charDB.symbols);
+	}
 
-	for (let i: number = 0; i < passwordLength; i++) {}
+	if (availableChars.length === 0) {
+		availableChars = charDB.lowercase;
+	}
+	console.log("Starting password generation...");
+	for (let i = 0; i < passwordLength; i++) {
+		const randomIndex = Math.floor(Math.random() * availableChars.length);
+		const selectedChar = availableChars[randomIndex];
+		password += availableChars[randomIndex];
+	}
 
 	return password;
 };
